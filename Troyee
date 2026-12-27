@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Troyee!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Bengali:wght@400;600;700&family=Poppins:wght@300;400;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(236, 72, 153, 0.28), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(245, 158, 11, 0.22), transparent 45%),
+        linear-gradient(160deg, #090d1f 0%, #161036 52%, #070a17 100%);
+      font-family: 'Poppins', 'Noto Sans Bengali', sans-serif;
+      color: #f8fafc;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Ambient Orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.42;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 280px; height: 280px; background: #ec4899; top: -70px; left: -70px; }
+    .orb-2 { width: 320px; height: 320px; background: #7c3aed; bottom: -90px; right: -80px; animation-delay: 2.5s; }
+    .orb-3 { width: 210px; height: 210px; background: #f59e0b; top: 45%; left: 55%; opacity: 0.25; animation-delay: 4.5s; }
+
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, -24px) scale(1.12); }
+    }
+
+    /* Floating Balloons */
+    .balloon {
+      position: fixed;
+      bottom: -120px;
+      width: 42px;
+      height: 52px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      opacity: 0.85;
+      animation: riseBalloon linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      width: 1px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    @keyframes riseBalloon {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.85; }
+      100% { transform: translateY(-125vh) rotate(14deg); opacity: 0; }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 500px;
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 30px;
+      padding: 38px 26px;
+      text-align: center;
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.65),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: 31.5px;
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.65), rgba(251, 191, 36, 0.45), rgba(139, 92, 246, 0.65));
+      z-index: -1;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      padding: 1.5px;
+    }
+
+    /* Intro State */
+    .box-icon {
+      font-size: 78px;
+      display: inline-block;
+      animation: bounceGift 1.7s ease-in-out infinite;
+      margin-bottom: 16px;
+      cursor: pointer;
+      filter: drop-shadow(0 0 24px rgba(244, 114, 182, 0.65));
+    }
+
+    @keyframes bounceGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-13px) scale(1.07); }
+    }
+
+    .intro-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .intro-subtitle {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #f59e0b);
+      background-size: 200% 200%;
+      color: #fff;
+      border: none;
+      padding: 14px 34px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(236, 72, 153, 0.45);
+      transition: all 0.35s ease;
+      animation: gradShift 4s ease infinite;
+    }
+
+    @keyframes gradShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 16px 34px rgba(236, 72, 153, 0.65);
+    }
+
+    /* Countdown Stage */
+    .countdown-section {
+      display: none;
+      padding: 14px 4px;
+      animation: fadeInScale 0.45s ease forwards;
+    }
+
+    .clock-label {
+      font-size: 0.78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fde047;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .digital-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(244, 114, 182, 0.75);
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 26px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fde68a;
+      margin-bottom: 20px;
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .date-pill.flipped {
+      transform: scale(1.12);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.35), rgba(251, 191, 36, 0.35));
+      border-color: #fde047;
+      color: #ffffff;
+      box-shadow: 0 0 30px rgba(253, 224, 71, 0.55);
+    }
+
+    .pulse-ring {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.45), rgba(139, 92, 246, 0.2));
+      border: 2px solid rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 28px rgba(236, 72, 153, 0.55);
+      animation: beat 1s ease-in-out infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .countdown-hint {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    /* Wish Section */
+    .wish-section {
+      display: none;
+      animation: fadeInScale 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.9) translateY(18px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde047;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    .script-heading {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.25rem;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #fde047, #f472b6, #c084fc, #38bdf8, #fde047);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 250% center; }
+    }
+
+    .main-message {
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .name-highlight {
+      color: #f472b6;
+      text-shadow: 0 0 16px rgba(244, 114, 182, 0.75);
+      font-weight: 700;
+    }
+
+    .divider {
+      width: 84px;
+      height: 3px;
+      margin: 16px auto 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ec4899, #fbbf24, #8b5cf6);
+    }
+
+    .sub-wish {
+      font-size: 0.98rem;
+      color: #e2e8f0;
+      line-height: 1.72;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    /* Funny Note Box */
+    .funny-box {
+      position: relative;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(139, 92, 246, 0.16));
+      border: 1px dashed rgba(251, 191, 36, 0.65);
+      border-radius: 20px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .funny-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    .funny-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.65;
+    }
+
+    .cake-row {
+      font-size: 2.25rem;
+      margin-bottom: 18px;
+      animation: pulseCake 2.1s ease-in-out infinite;
+    }
+
+    @keyframes pulseCake {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* High-Visibility Teacher Signature */
+    .signature-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 13px 26px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(236, 72, 153, 0.22));
+      border: 1.5px solid rgba(253, 224, 71, 0.72);
+      box-shadow:
+        0 0 24px rgba(251, 191, 36, 0.28),
+        0 10px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
+    }
+
+    .signature-label {
+      font-size: 0.7rem;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #fde68a;
+      font-weight: 600;
+    }
+
+    .signature-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(253, 224, 71, 0.55);
+      letter-spacing: 0.3px;
+    }
+
+    .replay-btn {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #f8fafc;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .replay-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 30px 18px; border-radius: 26px; }
+      .script-heading { font-size: 2.65rem; }
+      .main-message { font-size: 1.12rem; }
+      .digital-clock { font-size: 2.2rem; }
+      .date-pill { font-size: 1.25rem; }
+      .signature-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="card">
+    <!-- Intro View -->
+    <div id="intro-section">
+      <div class="box-icon" onclick="startCountdown()">🪄</div>
+      <h1 class="intro-title">Midnight Magic Awaits</h1>
+      <p class="intro-subtitle">A special birthday countdown is locked inside for Troyee.</p>
+      <button class="btn" onclick="startCountdown()">Open the magic box ✨</button>
+    </div>
+
+    <!-- Last 5-Second Countdown View -->
+    <div id="countdown-section" class="countdown-section">
+      <div class="clock-label">Midnight Countdown</div>
+      <div id="digital-clock" class="digital-clock">11:59:55</div>
+      <div id="date-pill" class="date-pill">📅 27/12/2026</div>
+      <div id="pulse-ring" class="pulse-ring">5</div>
+      <p id="countdown-hint" class="countdown-hint">Hold on... 12:00 is about to strike!</p>
+    </div>
+
+    <!-- Wish View -->
+    <div id="wish-section" class="wish-section">
+      <div class="badge">✨ 28/12/2026 • Midnight Unlocked ✨</div>
+      <div class="script-heading">Happy Birthday!</div>
+      <p class="main-message">
+        Many Many Returns of the Day,<br>
+        My Dear Student <span class="name-highlight">Troyee</span>
+      </p>
+      <div class="divider"></div>
+
+      <p class="sub-wish">
+        May this new year of your life bring endless happiness, great success in your studies, good health, and bright moments ahead. Keep smiling and shining always!
+      </p>
+
+      <div class="funny-box">
+        <div class="funny-tag">⚡ Teacher's Bonus Advice</div>
+        <p class="funny-text">
+          আর ব্রেইনটাকে হাঁটু থেকে ব্রেইনের জায়গায় নিয়ে আসার চেষ্টা করো 😜🫢
+        </p>
+      </div>
+
+      <div class="cake-row">🎂🎉✨</div>
+
+      <div class="signature-card">
+        <span class="signature-label">With Warm Regards</span>
+        <span class="signature-text">✨ Best wishes from your teacher ✨</span>
+      </div>
+
+      <div>
+        <button class="replay-btn" onclick="launchConfettiBurst()">Celebrate Again 🎊</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const colors = ['#ec4899', '#8b5cf6', '#38bdf8', '#f59e0b', '#fde047', '#fb7185'];
+
+    function createBalloons() {
+      for (let i = 0; i < 12; i++) {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        b.style.left = (Math.random() * 94) + 'vw';
+        b.style.background = colors[i % colors.length];
+        b.style.animationDuration = (9 + Math.random() * 7) + 's';
+        b.style.animationDelay = (Math.random() * 6) + 's';
+        document.body.appendChild(b);
+      }
+    }
+    createBalloons();
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 3 + Math.random() * 8;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed - 3.5;
+        this.size = 5 + Math.random() * 7;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.gravity = 0.14;
+        this.opacity = 1;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = (Math.random() - 0.5) * 10;
+      }
+      update() {
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.rotation += this.rotationSpeed;
+        this.opacity -= 0.0075;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.opacity, 0);
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.62);
+        ctx.restore();
+      }
+    }
+
+    function launchConfettiBurst() {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2.2;
+      for (let i = 0; i < 140; i++) {
+        particles.push(new Particle(cx, cy));
+      }
+      setTimeout(() => {
+        for (let i = 0; i < 95; i++) {
+          particles.push(new Particle(Math.random() * window.innerWidth, 0));
+        }
+      }, 280);
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.opacity > 0);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+
+    let countdownStarted = false;
+
+    function startCountdown() {
+      if (countdownStarted) return;
+      countdownStarted = true;
+
+      document.getElementById('intro-section').style.display = 'none';
+      const cdSection = document.getElementById('countdown-section');
+      const clockEl = document.getElementById('digital-clock');
+      const dateEl = document.getElementById('date-pill');
+      const ringEl = document.getElementById('pulse-ring');
+      const hintEl = document.getElementById('countdown-hint');
+
+      cdSection.style.display = 'block';
+
+      const sequence = [
+        { time: '11:59:55', left: '5', date: '📅 27/12/2026', flip: false },
+        { time: '11:59:56', left: '4', date: '📅 27/12/2026', flip: false },
+        { time: '11:59:57', left: '3', date: '📅 27/12/2026', flip: false },
+        { time: '11:59:58', left: '2', date: '📅 27/12/2026', flip: false },
+        { time: '11:59:59', left: '1', date: '📅 27/12/2026', flip: false },
+        { time: '12:00:00', left: '🎉', date: '📅 28/12/2026', flip: true }
+      ];
+
+      let step = 0;
+
+      function applyStep() {
+        const current = sequence[step];
+        clockEl.textContent = current.time;
+        ringEl.textContent = current.left;
+        dateEl.textContent = current.date;
+
+        if (current.flip) {
+          dateEl.classList.add('flipped');
+          hintEl.textContent = '28/12/2026 has arrived!';
+          launchConfettiBurst();
+
+          setTimeout(() => {
+            cdSection.style.display = 'none';
+            document.getElementById('wish-section').style.display = 'block';
+            launchConfettiBurst();
+          }, 1100);
+        } else {
+          step++;
+          setTimeout(applyStep, 1000);
+        }
+      }
+
+      applyStep();
+    }
+  </script>
+</body>
+</html>
